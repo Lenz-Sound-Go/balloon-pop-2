@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Balloon Pop 2</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Balloon Pop 2 game">
+      <canvas id="gameCanvas" aria-label="Tap or click balloons before they escape"></canvas>
+
+      <section class="hud" aria-label="Game status">
+        <div>
+          <span class="hud-label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="hud-label">Combo</span>
+          <strong id="combo">x0</strong>
+        </div>
+        <div>
+          <span class="hud-label">Lives</span>
+          <strong id="lives">♥♥♥</strong>
+        </div>
+        <div>
+          <span class="hud-label">Best</span>
+          <strong id="best">0</strong>
+        </div>
+      </section>
+
+      <section id="overlay" class="overlay" aria-live="polite">
+        <div class="panel">
+          <p class="eyebrow">Arcade Canvas Edition</p>
+          <h1 id="overlayTitle">Balloon Pop 2</h1>
+          <p id="overlayText">
+            Pop pink and blue balloons for +1, golden balloons for +3, and avoid bomb balloons.
+            Keep streaks alive for combo bonuses. You have 3 lives.
+          </p>
+          <button id="primaryButton" type="button">Start popping</button>
+          <p class="controls">Mobile: tap • Desktop: click • Keyboard: Space to start</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

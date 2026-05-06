@@ -1,0 +1,36 @@
+{
+  "images": {
+    "files": [
+      {
+        "type": "image",
+        "key": "balloon_pink",
+        "url": "assets/balloon_pink.png"
+      },
+      {
+        "type": "image",
+        "key": "balloon_golden",
+        "url": "assets/balloon_golden.png"
+      },
+      {
+        "type": "image",
+        "key": "balloon_blue",
+        "url": "assets/balloon_blue.png"
+      },
+      {
+        "type": "image",
+        "key": "sky_background",
+        "url": "assets/sky_background.png"
+      },
+      {
+        "type": "image",
+        "key": "pop_particles",
+        "url": "assets/pop_particles.png"
+      },
+      {
+        "type": "image",
+        "key": "bomb_balloon",
+        "url": "assets/bomb_balloon.png"
+      }
+    ]
+  }
+}

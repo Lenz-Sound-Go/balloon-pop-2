@@ -1,0 +1,195 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  --ink: #143260;
+  --glass: rgba(255, 255, 255, 0.74);
+  --shadow: rgba(35, 79, 126, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+body {
+  align-items: center;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.9), transparent 18rem),
+    linear-gradient(180deg, #8bdfff 0%, #eaf8ff 100%);
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+.game-shell {
+  border-radius: clamp(1.1rem, 4vw, 2rem);
+  box-shadow: 0 24px 70px rgba(23, 75, 130, 0.28);
+  height: min(100dvh, 920px);
+  max-height: 100dvh;
+  max-width: 780px;
+  overflow: hidden;
+  position: relative;
+  width: min(100vw, 780px);
+}
+
+#gameCanvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.hud {
+  backdrop-filter: blur(18px);
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  box-shadow: 0 12px 30px var(--shadow);
+  display: grid;
+  gap: clamp(0.35rem, 1.5vw, 0.9rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  left: max(0.75rem, env(safe-area-inset-left));
+  padding: clamp(0.5rem, 2.2vw, 0.8rem) clamp(0.7rem, 3vw, 1rem);
+  position: absolute;
+  right: max(0.75rem, env(safe-area-inset-right));
+  top: max(0.75rem, env(safe-area-inset-top));
+  z-index: 3;
+}
+
+.hud div {
+  min-width: 0;
+  text-align: center;
+}
+
+.hud-label {
+  display: block;
+  font-size: clamp(0.58rem, 2vw, 0.78rem);
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  display: block;
+  font-size: clamp(1rem, 4.8vw, 1.65rem);
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#lives {
+  color: #ff437e;
+  letter-spacing: 0.04em;
+}
+
+.overlay {
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(255, 255, 255, 0.28), transparent 21rem),
+    rgba(20, 50, 96, 0.18);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  position: absolute;
+  z-index: 5;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  border-radius: clamp(1.3rem, 5vw, 2.1rem);
+  box-shadow: 0 24px 62px rgba(29, 72, 116, 0.28);
+  max-width: min(92vw, 31rem);
+  padding: clamp(1.2rem, 5vw, 2.2rem);
+  text-align: center;
+}
+
+.eyebrow {
+  color: #0c85ce;
+  font-size: 0.78rem;
+  font-weight: 1000;
+  letter-spacing: 0.16em;
+  margin: 0 0 0.45rem;
+  text-transform: uppercase;
+}
+
+.panel h1 {
+  font-size: clamp(2.45rem, 12vw, 5rem);
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+  margin: 0 0 0.75rem;
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.8);
+}
+
+.panel p {
+  font-size: clamp(0.96rem, 3vw, 1.1rem);
+  line-height: 1.48;
+  margin: 0 auto 1rem;
+  max-width: 32rem;
+  opacity: 0.78;
+}
+
+.panel button {
+  background: linear-gradient(135deg, #ff4f9d, #ff9f35 48%, #ffd43d);
+  border-radius: 999px;
+  box-shadow: 0 14px 28px rgba(255, 89, 140, 0.35);
+  color: white;
+  cursor: pointer;
+  font-weight: 1000;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 1.55rem;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.panel button:focus-visible {
+  outline: 4px solid rgba(20, 50, 96, 0.35);
+  outline-offset: 4px;
+}
+
+.panel button:hover,
+.panel button:active {
+  box-shadow: 0 9px 20px rgba(255, 89, 140, 0.32);
+  transform: translateY(2px) scale(0.98);
+}
+
+.controls {
+  font-size: clamp(0.75rem, 2.5vw, 0.88rem) !important;
+  font-weight: 800;
+  margin: 1rem 0 0 !important;
+  opacity: 0.55 !important;
+}
+
+@media (max-width: 520px) {
+  .game-shell {
+    border-radius: 0;
+  }
+
+  .hud {
+    border-radius: 1.25rem;
+  }
+}
