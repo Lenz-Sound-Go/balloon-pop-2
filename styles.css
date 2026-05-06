@@ -12,6 +12,10 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: #eaf8ff;
+}
+
 html,
 body {
   height: 100%;
@@ -24,8 +28,9 @@ body {
 body {
   align-items: center;
   background:
-    radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.9), transparent 18rem),
+    radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.9) 0%, #eaf8ff 55%),
     linear-gradient(180deg, #8bdfff 0%, #eaf8ff 100%);
+  background-color: #eaf8ff;
   color: var(--ink);
   display: flex;
   justify-content: center;
@@ -51,6 +56,7 @@ button {
   display: block;
   height: 100%;
   width: 100%;
+  background-color: #eaf8ff;
 }
 
 .hud {
